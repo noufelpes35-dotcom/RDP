@@ -1,0 +1,98 @@
+nate: RDP
+
+on:
+
+Scriptnya Ada Di deskripsi/komentar ya!!
+
+workflow dispatch:
+
+jobs:
+
+secure-rdp:
+
+runs-on: windows-latest timeout-minutes: 3600
+
+sdazs name: Configure Core RDP Settings
+
+Enable Remote Desktop and disable Network Level
+
+Set-ItemProperty Path "HKLM\System\CurrentContr
+
+Set-ItemProperty
+
+Name DenyTSConnections" V
+
+Path "HKLM: \System\CurrentContr -Name "UserAuthentication" -Va
+
+Set-ItemProperty
+
+Path 'HKLM: \System\CurrentContr -Nane "Securitylayer" -Value
+
+Remove any existing rule with the same nane to netsh advfirewall firewall delete rule name="RDP
+
+For testing, allow any incoming connection on p netsh advfirewall firewall add rule name "RDP-Ta
+
+dir in action=allow protocol TCP localport-3385
+
+(Optional) Restart the Remote Desktop service
+
+Restart-Service Name TeraService -Force
+
+name: Create RDP User with Secure Password
+
+run: Add-Type-AssemblyName Systen. Security
+
+ScharSet
+
+Upper
+
+[char[]] (65.90)
+
+#A-Z
+
+Lower
+
+[char[]](97..122)
+
+Number
+
+#0-9
+
+Special
+
+[char[]] (48.57)
+
+((char[]](33..47) [char[]](91..56)
+
+[char[]] (58.64
+
+[char[]] (123..
+
+SrawPassword = ()
+
+SrawPassword SrawPassword
+
+Get-Random Cour Get-Random-Cour
+
+SrawPassword
+
+ScharSet. Upper ScharSet.Lower
+
+Get-Randon Cou
+
+ScharSet. Number Get-Randon -Co SrawPassword ScharSet. Special
+
+Sort-Object ( Spassword-join (SrawPassword
+
+SsecurePass ConvertTo-SecureString Spassword-A New-Localuser Name "User" Password $securePass
+
+Add-LocalGrouptlesber Add-LocalGrouptlember Group "Renote Desktop Users
+
+-Group "Administrators" -Mem
+
+echo "RDP CREDS-User: User Password: $password"
+
+if (not (Get-Localliser Name "User")) (
+
+Write-Error "User creation failed
+
